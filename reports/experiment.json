@@ -1,0 +1,785 @@
+{
+  "validations": [
+    {
+      "policy": "base",
+      "expired": 26696,
+      "lost": 13771,
+      "demand": 546006,
+      "received": 558959,
+      "cost": 601329,
+      "opening": 11932,
+      "closing": 11960,
+      "fill": 0.974778665435911
+    },
+    {
+      "policy": "life",
+      "expired": 12028,
+      "lost": 13760,
+      "demand": 546006,
+      "received": 544299,
+      "cost": 343748,
+      "opening": 14256,
+      "closing": 14281,
+      "fill": 0.9747988117346695
+    },
+    {
+      "policy": 70,
+      "expired": 13771,
+      "lost": 40933,
+      "demand": 546006,
+      "received": 519411,
+      "cost": 715606,
+      "opening": 7021,
+      "closing": 7588,
+      "fill": 0.925031959355758
+    },
+    {
+      "policy": 80,
+      "expired": 17424,
+      "lost": 30381,
+      "demand": 546006,
+      "received": 533776,
+      "cost": 641592,
+      "opening": 8333,
+      "closing": 9060,
+      "fill": 0.9443577543103922
+    },
+    {
+      "policy": 90,
+      "expired": 22046,
+      "lost": 21453,
+      "demand": 546006,
+      "received": 547544,
+      "cost": 614061,
+      "opening": 9930,
+      "closing": 10875,
+      "fill": 0.9607092229755717
+    },
+    {
+      "policy": 95,
+      "expired": 24944,
+      "lost": 17692,
+      "demand": 546006,
+      "received": 554219,
+      "cost": 625302,
+      "opening": 11209,
+      "closing": 12170,
+      "fill": 0.967597425669315
+    },
+    {
+      "policy": 100,
+      "expired": 28016,
+      "lost": 15414,
+      "demand": 546006,
+      "received": 559671,
+      "cost": 669615,
+      "opening": 11965,
+      "closing": 13028,
+      "fill": 0.971769540994055
+    }
+  ],
+  "tests": [
+    {
+      "seed": "1",
+      "policy": "base",
+      "expired": 11615,
+      "lost": 2917,
+      "demand": 199591,
+      "received": 207378,
+      "cost": 223097,
+      "opening": 2400,
+      "closing": 1489,
+      "fill": 0.9853851125551754
+    },
+    {
+      "seed": "1",
+      "policy": "life",
+      "expired": 6544,
+      "lost": 2819,
+      "demand": 199591,
+      "received": 202537,
+      "cost": 136475,
+      "opening": 2750,
+      "closing": 1971,
+      "fill": 0.9858761166585668
+    },
+    {
+      "seed": "1",
+      "policy": 70,
+      "expired": 6333,
+      "lost": 10853,
+      "demand": 199591,
+      "received": 194518,
+      "cost": 239441,
+      "opening": 1413,
+      "closing": 860,
+      "fill": 0.9456238006723751
+    },
+    {
+      "seed": "1",
+      "policy": 80,
+      "expired": 7732,
+      "lost": 7565,
+      "demand": 199591,
+      "received": 199271,
+      "cost": 217790,
+      "opening": 1587,
+      "closing": 1100,
+      "fill": 0.962097489365753
+    },
+    {
+      "seed": "1",
+      "policy": 90,
+      "expired": 9482,
+      "lost": 5141,
+      "demand": 199591,
+      "received": 203491,
+      "cost": 216747,
+      "opening": 1856,
+      "closing": 1415,
+      "fill": 0.9742423255557615
+    },
+    {
+      "seed": "1",
+      "policy": 95,
+      "expired": 10944,
+      "lost": 4209,
+      "demand": 199591,
+      "received": 205876,
+      "cost": 232661,
+      "opening": 2076,
+      "closing": 1626,
+      "fill": 0.9789118747839332
+    },
+    {
+      "seed": "1",
+      "policy": 100,
+      "expired": 12530,
+      "lost": 3676,
+      "demand": 199591,
+      "received": 208045,
+      "cost": 257155,
+      "opening": 2180,
+      "closing": 1780,
+      "fill": 0.9815823358768682
+    },
+    {
+      "seed": "2",
+      "policy": "base",
+      "expired": 11112,
+      "lost": 3972,
+      "demand": 203999,
+      "received": 209933,
+      "cost": 227300,
+      "opening": 2798,
+      "closing": 1592,
+      "fill": 0.980529316320178
+    },
+    {
+      "seed": "2",
+      "policy": "life",
+      "expired": 4764,
+      "lost": 4022,
+      "demand": 203999,
+      "received": 203449,
+      "cost": 130781,
+      "opening": 3363,
+      "closing": 2071,
+      "fill": 0.9802842170794955
+    },
+    {
+      "seed": "2",
+      "policy": 70,
+      "expired": 5464,
+      "lost": 12989,
+      "demand": 203999,
+      "received": 195443,
+      "cost": 260740,
+      "opening": 1769,
+      "closing": 738,
+      "fill": 0.9363281192554865
+    },
+    {
+      "seed": "2",
+      "policy": 80,
+      "expired": 7233,
+      "lost": 9529,
+      "demand": 203999,
+      "received": 200516,
+      "cost": 240009,
+      "opening": 2095,
+      "closing": 908,
+      "fill": 0.9532889867107192
+    },
+    {
+      "seed": "2",
+      "policy": 90,
+      "expired": 9206,
+      "lost": 6675,
+      "demand": 203999,
+      "received": 205248,
+      "cost": 235179,
+      "opening": 2425,
+      "closing": 1143,
+      "fill": 0.9672792513688793
+    },
+    {
+      "seed": "2",
+      "policy": 95,
+      "expired": 10468,
+      "lost": 5574,
+      "demand": 203999,
+      "received": 207495,
+      "cost": 246459,
+      "opening": 2759,
+      "closing": 1361,
+      "fill": 0.972676336648709
+    },
+    {
+      "seed": "2",
+      "policy": 100,
+      "expired": 11941,
+      "lost": 5007,
+      "demand": 203999,
+      "received": 209671,
+      "cost": 268983,
+      "opening": 2890,
+      "closing": 1628,
+      "fill": 0.9754557620380492
+    },
+    {
+      "seed": "3",
+      "policy": "base",
+      "expired": 11559,
+      "lost": 2839,
+      "demand": 196705,
+      "received": 205160,
+      "cost": 218495,
+      "opening": 1909,
+      "closing": 1644,
+      "fill": 0.985567219948654
+    },
+    {
+      "seed": "3",
+      "policy": "life",
+      "expired": 5775,
+      "lost": 2964,
+      "demand": 196705,
+      "received": 199222,
+      "cost": 132614,
+      "opening": 2404,
+      "closing": 2110,
+      "fill": 0.9849317505909865
+    },
+    {
+      "seed": "3",
+      "policy": 70,
+      "expired": 6378,
+      "lost": 10875,
+      "demand": 196705,
+      "received": 192004,
+      "cost": 238664,
+      "opening": 1079,
+      "closing": 875,
+      "fill": 0.9447141658829211
+    },
+    {
+      "seed": "3",
+      "policy": 80,
+      "expired": 8008,
+      "lost": 7675,
+      "demand": 196705,
+      "received": 196733,
+      "cost": 220507,
+      "opening": 1404,
+      "closing": 1099,
+      "fill": 0.960982181439211
+    },
+    {
+      "seed": "3",
+      "policy": 90,
+      "expired": 9734,
+      "lost": 4880,
+      "demand": 196705,
+      "received": 201232,
+      "cost": 219580,
+      "opening": 1743,
+      "closing": 1416,
+      "fill": 0.9751912762766579
+    },
+    {
+      "seed": "3",
+      "policy": 95,
+      "expired": 11218,
+      "lost": 3874,
+      "demand": 196705,
+      "received": 203763,
+      "cost": 236935,
+      "opening": 1934,
+      "closing": 1648,
+      "fill": 0.9803055336671666
+    },
+    {
+      "seed": "3",
+      "policy": 100,
+      "expired": 13338,
+      "lost": 3379,
+      "demand": 196705,
+      "received": 206450,
+      "cost": 278074,
+      "opening": 2126,
+      "closing": 1912,
+      "fill": 0.9828219923235302
+    },
+    {
+      "seed": "4",
+      "policy": "base",
+      "expired": 10807,
+      "lost": 4821,
+      "demand": 209143,
+      "received": 213724,
+      "cost": 231979,
+      "opening": 2517,
+      "closing": 1112,
+      "fill": 0.9769487862371679
+    },
+    {
+      "seed": "4",
+      "policy": "life",
+      "expired": 4666,
+      "lost": 4790,
+      "demand": 209143,
+      "received": 207408,
+      "cost": 134728,
+      "opening": 3067,
+      "closing": 1456,
+      "fill": 0.9770970101796379
+    },
+    {
+      "seed": "4",
+      "policy": 70,
+      "expired": 5345,
+      "lost": 15761,
+      "demand": 209143,
+      "received": 197228,
+      "cost": 281714,
+      "opening": 1840,
+      "closing": 341,
+      "fill": 0.9246400787977604
+    },
+    {
+      "seed": "4",
+      "policy": 80,
+      "expired": 6789,
+      "lost": 11633,
+      "demand": 209143,
+      "received": 202732,
+      "cost": 249207,
+      "opening": 2114,
+      "closing": 547,
+      "fill": 0.9443777702337635
+    },
+    {
+      "seed": "4",
+      "policy": 90,
+      "expired": 8470,
+      "lost": 8111,
+      "demand": 209143,
+      "received": 207604,
+      "cost": 233537,
+      "opening": 2649,
+      "closing": 751,
+      "fill": 0.9612179226653533
+    },
+    {
+      "seed": "4",
+      "policy": 95,
+      "expired": 9436,
+      "lost": 6580,
+      "demand": 209143,
+      "received": 209911,
+      "cost": 236042,
+      "opening": 2927,
+      "closing": 839,
+      "fill": 0.968538272856371
+    },
+    {
+      "seed": "4",
+      "policy": 100,
+      "expired": 10770,
+      "lost": 5617,
+      "demand": 209143,
+      "received": 212074,
+      "cost": 251386,
+      "opening": 3194,
+      "closing": 972,
+      "fill": 0.9731427779079386
+    },
+    {
+      "seed": "42",
+      "policy": "base",
+      "expired": 10637,
+      "lost": 4372,
+      "demand": 201874,
+      "received": 206853,
+      "cost": 224513,
+      "opening": 2336,
+      "closing": 1050,
+      "fill": 0.9783429267761079
+    },
+    {
+      "seed": "42",
+      "policy": "life",
+      "expired": 4850,
+      "lost": 4485,
+      "demand": 201874,
+      "received": 201082,
+      "cost": 137501,
+      "opening": 2697,
+      "closing": 1540,
+      "fill": 0.9777831716813458
+    },
+    {
+      "seed": "42",
+      "policy": 70,
+      "expired": 5442,
+      "lost": 14477,
+      "demand": 201874,
+      "received": 191776,
+      "cost": 265747,
+      "opening": 1487,
+      "closing": 424,
+      "fill": 0.9282869512666316
+    },
+    {
+      "seed": "42",
+      "policy": 80,
+      "expired": 7077,
+      "lost": 10811,
+      "demand": 201874,
+      "received": 196888,
+      "cost": 243430,
+      "opening": 1860,
+      "closing": 608,
+      "fill": 0.9464467935444881
+    },
+    {
+      "seed": "42",
+      "policy": 90,
+      "expired": 9134,
+      "lost": 7511,
+      "demand": 201874,
+      "received": 202068,
+      "cost": 238777,
+      "opening": 2202,
+      "closing": 773,
+      "fill": 0.9627936237455046
+    },
+    {
+      "seed": "42",
+      "policy": 95,
+      "expired": 11082,
+      "lost": 6376,
+      "demand": 201874,
+      "received": 204952,
+      "cost": 260624,
+      "opening": 2474,
+      "closing": 846,
+      "fill": 0.9684159426176724
+    },
+    {
+      "seed": "42",
+      "policy": 100,
+      "expired": 12802,
+      "lost": 5690,
+      "demand": 201874,
+      "received": 207297,
+      "cost": 290860,
+      "opening": 2638,
+      "closing": 949,
+      "fill": 0.9718141018655201
+    }
+  ],
+  "top1": [
+    {
+      "method": "model",
+      "checked": 6286,
+      "hits": 4984,
+      "precision": 0.7928730512249443
+    },
+    {
+      "method": "rate",
+      "checked": 6286,
+      "hits": 4260,
+      "precision": 0.6776964683423481
+    },
+    {
+      "method": "gap",
+      "checked": 6286,
+      "hits": 3343,
+      "precision": 0.5318167356029272
+    }
+  ],
+  "top3": [
+    {
+      "method": "model",
+      "checked": 18832,
+      "hits": 12361,
+      "precision": 0.6563827527612575
+    },
+    {
+      "method": "rate",
+      "checked": 18832,
+      "hits": 10909,
+      "precision": 0.5792799490229397
+    },
+    {
+      "method": "gap",
+      "checked": 18832,
+      "hits": 9742,
+      "precision": 0.5173109600679694
+    }
+  ],
+  "top5": [
+    {
+      "method": "model",
+      "checked": 31324,
+      "hits": 17755,
+      "precision": 0.566817775507598
+    },
+    {
+      "method": "rate",
+      "checked": 31324,
+      "hits": 15886,
+      "precision": 0.5071510662750607
+    },
+    {
+      "method": "gap",
+      "checked": 31324,
+      "hits": 14703,
+      "precision": 0.4693844975098966
+    }
+  ],
+  "top10": [
+    {
+      "method": "model",
+      "checked": 60942,
+      "hits": 27509,
+      "precision": 0.4513964097010272
+    },
+    {
+      "method": "rate",
+      "checked": 60942,
+      "hits": 25610,
+      "precision": 0.4202356338813954
+    },
+    {
+      "method": "gap",
+      "checked": 60942,
+      "hits": 24749,
+      "precision": 0.40610744642446917
+    }
+  ],
+  "selected": "life",
+  "byPolicy": [
+    {
+      "policy": "base",
+      "expired": 55730,
+      "lost": 18921,
+      "demand": 1011312,
+      "received": 1043048,
+      "cost": 1125384,
+      "opening": 11960,
+      "closing": 6887,
+      "fill": 0.9812906402771845
+    },
+    {
+      "policy": "life",
+      "expired": 26599,
+      "lost": 19080,
+      "demand": 1011312,
+      "received": 1013698,
+      "cost": 672099,
+      "opening": 14281,
+      "closing": 9148,
+      "fill": 0.9811334187669087
+    },
+    {
+      "policy": 70,
+      "expired": 28962,
+      "lost": 64955,
+      "demand": 1011312,
+      "received": 970969,
+      "cost": 1286306,
+      "opening": 7588,
+      "closing": 3238,
+      "fill": 0.9357715522014967
+    },
+    {
+      "policy": 80,
+      "expired": 36839,
+      "lost": 47213,
+      "demand": 1011312,
+      "received": 996140,
+      "cost": 1170943,
+      "opening": 9060,
+      "closing": 4262,
+      "fill": 0.9533150995933994
+    },
+    {
+      "policy": 90,
+      "expired": 46026,
+      "lost": 32318,
+      "demand": 1011312,
+      "received": 1019643,
+      "cost": 1143820,
+      "opening": 10875,
+      "closing": 5498,
+      "fill": 0.9680434920182891
+    },
+    {
+      "policy": 95,
+      "expired": 53148,
+      "lost": 26613,
+      "demand": 1011312,
+      "received": 1031997,
+      "cost": 1212721,
+      "opening": 12170,
+      "closing": 6320,
+      "fill": 0.9736846789121458
+    },
+    {
+      "policy": 100,
+      "expired": 61381,
+      "lost": 23369,
+      "demand": 1011312,
+      "received": 1043537,
+      "cost": 1346458,
+      "opening": 13028,
+      "closing": 7241,
+      "fill": 0.9768923932475834
+    }
+  ],
+  "categories": [
+    {
+      "category": "dairy",
+      "policy": "base",
+      "expired": 6026,
+      "lost": 2681,
+      "demand": 353017,
+      "received": 353662,
+      "cost": 157661,
+      "opening": 4913,
+      "closing": 2213,
+      "fill": 0.9924054648926256
+    },
+    {
+      "category": "dairy",
+      "policy": "life",
+      "expired": 3400,
+      "lost": 5355,
+      "demand": 353017,
+      "received": 348400,
+      "cost": 86803,
+      "opening": 5115,
+      "closing": 2453,
+      "fill": 0.9848307588586386
+    },
+    {
+      "category": "bakery",
+      "policy": "base",
+      "expired": 3559,
+      "lost": 2845,
+      "demand": 146337,
+      "received": 146364,
+      "cost": 175780,
+      "opening": 1694,
+      "closing": 1007,
+      "fill": 0.9805585737031646
+    },
+    {
+      "category": "bakery",
+      "policy": "life",
+      "expired": 2363,
+      "lost": 3761,
+      "demand": 146337,
+      "received": 144260,
+      "cost": 147015,
+      "opening": 1603,
+      "closing": 924,
+      "fill": 0.9742990494543416
+    },
+    {
+      "category": "eggs_protein",
+      "policy": "base",
+      "expired": 2,
+      "lost": 3246,
+      "demand": 91142,
+      "received": 87688,
+      "cost": 49974,
+      "opening": 948,
+      "closing": 738,
+      "fill": 0.964385245002304
+    },
+    {
+      "category": "eggs_protein",
+      "policy": "life",
+      "expired": 3,
+      "lost": 934,
+      "demand": 91142,
+      "received": 90012,
+      "cost": 14766,
+      "opening": 1577,
+      "closing": 1378,
+      "fill": 0.9897522547233987
+    },
+    {
+      "category": "fruits",
+      "policy": "base",
+      "expired": 1096,
+      "lost": 4041,
+      "demand": 130390,
+      "received": 127174,
+      "cost": 201215,
+      "opening": 1403,
+      "closing": 1132,
+      "fill": 0.9690083595367743
+    },
+    {
+      "category": "fruits",
+      "policy": "life",
+      "expired": 1136,
+      "lost": 2383,
+      "demand": 130390,
+      "received": 128856,
+      "cost": 144955,
+      "opening": 1823,
+      "closing": 1536,
+      "fill": 0.9817240585934505
+    },
+    {
+      "category": "vegetables",
+      "policy": "base",
+      "expired": 45047,
+      "lost": 6108,
+      "demand": 290426,
+      "received": 328160,
+      "cost": 540754,
+      "opening": 3002,
+      "closing": 1797,
+      "fill": 0.9789688251051903
+    },
+    {
+      "category": "vegetables",
+      "policy": "life",
+      "expired": 19697,
+      "lost": 6647,
+      "demand": 290426,
+      "received": 302170,
+      "cost": 278560,
+      "opening": 4163,
+      "closing": 2857,
+      "fill": 0.9771129306604781
+    }
+  ]
+}

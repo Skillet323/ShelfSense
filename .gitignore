@@ -1,0 +1,8 @@
+raw/
+.venv/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.part
+*.zip
+.DS_Store

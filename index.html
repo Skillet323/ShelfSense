@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShelfSense · Управление запасами</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="icon" href="assets/mark.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#risk"
+          ><img src="assets/mark.svg" alt="" width="34" height="34" />ShelfSense</a
+        >
+        <nav aria-label="Разделы">
+          <a href="#risk">Дефицит</a><a href="#supply">Закупки</a> <a href="#plan">Своя партия</a
+          ><a href="#about">Методика</a>
+        </nav>
+        <a class="button primary" href="ShelfSense.zip" id="download" download hidden
+          >Скачать проект ↓</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="risk">
+        <div class="intro">
+          <div>
+            <small>FreshRetailNet-50K &nbsp; / &nbsp; 898 магазинов</small>
+            <h1>Контроль дефицита</h1>
+            <p>Какие товары проверить в 16:00, если последние два часа продаж не было?</p>
+          </div>
+          <label>Лимит на магазин в день<select id="limit"></select></label>
+        </div>
+        <div id="metrics" class="metrics" aria-live="polite"></div>
+        <div class="split">
+          <article>
+            <div class="row">
+              <h2>Точность по дням</h2>
+              <span class="muted">26 июня – 2 июля 2024</span>
+            </div>
+            <div class="legend" id="legend"></div>
+            <div id="chart"></div>
+            <div id="hover" class="muted"></div>
+          </article>
+          <article>
+            <div class="row">
+              <h2>Сравнение методов</h2>
+              <button class="plain" id="export-week">CSV ↓</button>
+            </div>
+            <p class="muted">Доля проверок, когда товара не было с 16:00 до 17:00.</p>
+            <div id="method-bars"></div>
+            <div class="hint" id="compare"></div>
+          </article>
+        </div>
+        <article>
+          <div class="row">
+            <h2>Список проверок</h2>
+            <div class="controls">
+              <label>Магазин<select id="shop"></select></label>
+              <label>День<select id="day"></select></label>
+              <label
+                >Отбор<select id="method">
+                  <option value="model">С учётом паузы</option>
+                  <option value="rate">По истории</option>
+                  <option value="gap">По длине паузы</option>
+                </select></label
+              >
+              <button id="reveal">Показать факт</button><button id="export-risk">CSV ↓</button>
+            </div>
+          </div>
+          <div id="queue"></div>
+          <p class="note">
+            Коды товаров и категорий обезличены. Оценка риска учитывает историю товара в магазине и по
+            сети. Факт доступен только для проверки прогноза.
+          </p>
+        </article>
+      </section>
+      <section id="supply" hidden>
+        <div class="intro">
+          <div>
+            <small class="amber">Perishable Save &nbsp; / &nbsp; Синтетические данные</small>
+            <h1>Закупки и списания</h1>
+            <p>Сравнение правил заказа при одинаковом спросе за ноябрь и декабрь 2025 года.</p>
+          </div>
+          <button id="export-supply">Сравнение в CSV ↓</button>
+        </div>
+        <article class="filters controls">
+          <label
+            >Сценарий<select id="seed">
+              <option value="">Все пять</option>
+            </select></label
+          >
+          <label
+            >Магазин<select id="outlet">
+              <option value="">Все магазины</option>
+            </select></label
+          >
+          <label
+            >Категория<select id="category">
+              <option value="">Все категории</option>
+            </select></label
+          >
+          <label>Правило заказа<select id="policy"></select></label>
+        </article>
+        <div id="purchase-metrics" class="metrics" aria-live="polite"></div>
+        <article>
+          <div class="row">
+            <h2>Результат по сценариям</h2>
+            <span class="muted">База · средние продажи за 28 дней × 1,5</span>
+          </div>
+          <div id="worlds"></div>
+          <div class="hint" id="tradeoff"></div>
+          <p class="note">
+            Потери включают себестоимость просрочки и маржу упущенных продаж. Стоимость хранения и
+            остатка за пределами периода не учитывается. ₹ — индийские рупии.
+          </p>
+        </article>
+        <article id="groups">
+          <div class="row"><h2>За счёт каких категорий изменился результат</h2></div>
+          <p class="muted">
+            Изменения относительно базового правила. Плюс в столбце недопродаж означает, что покупателям
+            не хватило больше единиц товара.
+          </p>
+          <div id="breakdown"></div>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Движение партии</h2>
+            <div class="controls">
+              <label>Товар и магазин<select id="item"></select></label>
+              <button id="export-log">Журнал в CSV ↓</button>
+            </div>
+          </div>
+          <div id="detail"></div>
+        </article>
+      </section>
+      <section id="plan" hidden>
+        <div class="intro">
+          <div>
+            <small>Локальный расчёт &nbsp; / &nbsp; Один товар</small>
+            <h1>Сколько заказать утром?</h1>
+            <p>
+              Сравните свой план с расчётом по истории продаж. До конца срока новой партии поставок не
+              будет.
+            </p>
+          </div>
+          <button id="reset">Вернуть пример</button>
+        </div>
+        <div class="split planner">
+          <article>
+            <h2>Продажи и списания</h2>
+            <p id="file-label"></p>
+            <p class="hint" id="history"></p>
+            <div class="controls">
+              <label class="button picker"
+                >Загрузить CSV<input type="file" id="file" accept=".csv,text/csv"
+              /></label>
+              <button id="sample" class="plain">Образец CSV ↓</button>
+            </div>
+            <p class="note">
+              14–366 дней подряд. Столбцы date, sold, expired. Файл остаётся в браузере.
+            </p>
+            <div id="file-error" class="error" role="alert"></div>
+            <h2>Условия закупки</h2>
+            <form id="params">
+              <label
+                >Сейчас на складе, шт.<input
+                  name="stock"
+                  type="number"
+                  min="0"
+                  max="99999"
+                  value="12"
+                  required
+              /></label>
+              <label
+                >Годен ещё, дней<input name="left" type="number" min="1" max="14" value="1" required
+              /></label>
+              <label
+                >Срок новой партии, дней<input
+                  name="life"
+                  type="number"
+                  min="1"
+                  max="14"
+                  value="3"
+                  required
+              /></label>
+              <label
+                >В упаковке, шт.<input name="pack" type="number" min="1" max="9999" value="6" required
+              /></label>
+              <label
+                >Закупка, ₽ за шт.<input
+                  name="cost"
+                  type="number"
+                  min="0.01"
+                  max="99999"
+                  step="0.01"
+                  value="45"
+                  required
+              /></label>
+              <label
+                >Продажа, ₽ за шт.<input
+                  name="price"
+                  type="number"
+                  min="0.01"
+                  max="99999"
+                  step="0.01"
+                  value="90"
+                  required
+              /></label>
+              <label
+                >План заказа, шт.<input
+                  name="proposed"
+                  type="number"
+                  min="0"
+                  max="9999999"
+                  value="84"
+                  required
+              /></label>
+              <button class="primary" type="submit">Рассчитать</button>
+            </form>
+          </article>
+          <article>
+            <div id="result" aria-live="polite"></div>
+            <div id="plan-error" class="error" role="alert"></div>
+            <p class="note">
+              Расчёт перебирает отрезки истории длиной в срок новой партии. Вначале продаётся старый
+              остаток. При дефиците продажи могут занижать спрос. Прежние списания показаны для справки.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="about" hidden>
+        <div class="intro">
+          <div>
+            <small>ShelfSense &nbsp; / &nbsp; О проекте</small>
+            <h1>Как устроен расчёт</h1>
+          </div>
+        </div>
+        <article class="prose">
+          <h2>Дефицит в 16:00</h2>
+          <p>
+            Управляющий может проверить лишь несколько позиций. Сначала отбираем товары без продаж с
+            14:00 до 16:00. На тестовой неделе это 155 769 наблюдений. Метка для оценки — отсутствие
+            товара в интервале 16:00–17:00. Она не указывает причину дефицита.
+          </p>
+          <p>
+            Базовые способы сортируют товары по длительности паузы с 06:00 или по частоте дефицита после
+            двух часов без продаж. Основной метод делит паузы на четыре группы (2–3, 4–5, 6–9, 10 часов).
+            Для каждой пары «магазин и товар» он сглаживает частоту в группе с учётом общей истории пары
+            и частоты в той же группе по товару во всей сети.
+          </p>
+          <p>
+            По данным с 28 марта по 11 июня подбирается вес на периоде 12–25 июня. Для итоговой оценки
+            сначала пересчитываем историю по 25 июня включительно. Затем замораживаем её на семь дней.
+            Точность равна числу подтверждений, делённому на число выбранных позиций. Полнота учитывает
+            все 75 492 случая отсутствия, в том числе за пределами отбора.
+          </p>
+          <h2>Модель движения запасов</h2>
+          <p>
+            Пять синтетических сценариев включают по четыре магазина и 40 товаров. Браузер моделирует
+            каждый день с сентября. Поставка приходит утром, остаток с ближайшим сроком продаётся первым.
+            Вечером списывается просрочка и формируется новый заказ с учётом упаковки, минимальной партии
+            и поставок в пути.
+          </p>
+          <p>
+            Базовый целевой запас равен средним продажам за 28 дней × 1,5. Правило по сроку использует
+            коэффициенты 1,0 для одного дня, 1,3 для двух, 1,5 для трёх и четырёх, 2,0 для пяти и более.
+            Срок при приёмке равен округлённому произведению полного срока на среднюю долю свежести.
+            Альтернативы используют квантили продаж за восемь таких же дней недели.
+          </p>
+          <p>
+            Сентябрь нужен для заполнения склада. В октябре сравниваем потери для правил, удовлетворяющих
+            хотя бы 97% спроса в сумме по пяти сценариям. Итоговый период — ноябрь и декабрь. Прогноз
+            использует только прежние продажи из исходной истории. Скрытый спрос задаёт покупки в
+            симуляции. Модель не учитывает повреждения, задержки, лимит холодильника и стоимость
+            хранения.
+          </p>
+          <h2>Источники и права</h2>
+          <p>
+            <a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K"
+              >FreshRetailNet-50K</a
+            >, Dingdong-Inc и Wang et al. (2025). Использованы агрегаты истории и признаки отобранных
+            позиций.
+          </p>
+          <p>
+            <a href="https://www.kaggle.com/datasets/divijverma/dark-store-perishables-synthetic"
+              >Dark Store Perishables</a
+            >, Divij Verma, <a href="https://github.com/Divijv8/Perishable-Save">Perishable Save</a>.
+            Отобраны характеристики товаров и суточные ряды. Расчёт закупок реализован отдельно.
+          </p>
+          <p>
+            Оба источника доступны по лицензии
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Данные двух сетей
+            анализируются независимо. Для своей партии доступен импорт CSV с продажами и списаниями.
+          </p>
+        </article>
+      </section>
+      <noscript>Для расчётов включите JavaScript в браузере.</noscript>
+    </main>
+    <footer class="wrap">
+      ShelfSense &nbsp; / &nbsp; Управление запасами <a href="#about">Источники и методика</a>
+    </footer>
+    <script src="data/fresh.js"></script>
+    <script src="data/supply.js"></script>
+    <script src="data/selection.js"></script>
+    <script src="data/example.js"></script>
+    <script src="assets/logic.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
