@@ -1,0 +1,1 @@
+const SELECTED = "life";
